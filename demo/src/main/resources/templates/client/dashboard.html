@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Panel - ZooloCotas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/png"
+        href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIdjbZiVO26nWTM8e0ExsJCoXexWWlKg5njQ&s">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" th:href="@{/client/dashboard}">
+                <img th:src="@{/img/Logo/logo.png}" alt="Logo" width="40" height="40"
+                    class="d-inline-block align-text-top me-2 bg-white rounded-circle p-1">
+                ZooloCotas (Cliente)
+            </a>
+            <div class="d-flex align-items-center text-white">
+                <span class="me-3 d-none d-md-block">
+                    Hola, <b th:text="${session.usuarioLogueado.nombre}">User</b>
+                </span>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                        <i class="bi bi-box-arrow-right me-1"></i>Salir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Sección Mis Mascotas -->
+        <div class="card shadow-sm border-0 mb-4 rounded-4 overflow-hidden">
+            <div
+                class="card-header bg-white border-bottom-0 py-3 px-4 d-flex justify-content-between align-items-center">
+                <h5 class="text-success fw-bold mb-0"><i class="bi bi-heart-pulse me-2"></i>Mis Mascotas</h5>
+                <button type="button" class="btn btn-success rounded-pill px-4" data-bs-toggle="modal"
+                    data-bs-target="#modalRegistroMascota">
+                    <i class="bi bi-plus-lg me-1"></i> Nueva Mascota
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Nombre</th>
+                                <th>Especie</th>
+                                <th>Raza</th>
+                                <th class="text-end pe-4">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="mascota : ${misMascotas}">
+                                <td class="ps-4 fw-bold text-dark" th:text="${mascota.nombre}">...</td>
+                                <td><span
+                                        class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill"
+                                        th:text="${mascota.especie}">...</span></td>
+                                <td th:text="${mascota.raza}">...</td>
+                                <td class="text-end pe-4">
+                                    <a th:href="@{/client/mascotas/{idMascota}/historial(idMascota=${mascota.id})}"
+                                        class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                        <i class="bi bi-file-earmark-medical me-1"></i>Historial
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(misMascotas)}">
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="bi bi-emoji-frown display-4 d-block mb-2 opacity-50"></i>
+                                    Aún no has registrado mascotas. ¡Agrega una arriba!
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Mis Citas -->
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div
+                class="card-header bg-white border-bottom-0 py-3 px-4 d-flex justify-content-between align-items-center">
+                <h5 class="text-success fw-bold mb-0"><i class="bi bi-calendar-event me-2"></i>Mis Citas Pendientes</h5>
+                <a th:href="@{/client/citas/agendar}" class="btn btn-outline-success rounded-pill px-4">
+                    <i class="bi bi-calendar-plus me-1"></i> Agendar Cita
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Mascota</th>
+                                <th>Médico</th>
+                                <th>Fecha y Hora</th>
+                                <th>Motivo</th>
+                                <th class="text-end pe-4">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cita : ${misCitasPendientes}">
+                                <td class="ps-4 fw-bold" th:text="${cita.mascota.nombre}">...</td>
+                                <td th:text="${cita.medico.nombre}">...</td>
+                                <td class="text-primary fw-medium">
+                                    <i class="bi bi-clock me-1"></i><span
+                                        th:text="${#temporals.format(cita.fechaHora, 'dd/MM/yyyy HH:mm')}"></span>
+                                </td>
+                                <td th:text="${cita.motivo}">...</td>
+                                <td class="text-end pe-4">
+                                    <a th:href="@{/client/citas/cancelar/{id}(id=${cita.id})}"
+                                        class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                                        onclick="return confirm('¿Seguro que desea cancelar esta cita?');">
+                                        <i class="bi bi-x-circle me-1"></i>Cancelar
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(misCitasPendientes)}">
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    No tienes citas pendientes.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL REGISTRO MASCOTA (COMPLETO)         -->
+    <!-- ========================================= -->
+    <div class="modal fade" id="modalRegistroMascota" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+
+                <form th:action="@{/client/mascotas/guardar}" th:object="${mascotaNueva}" method="POST">
+                    <div class="modal-header bg-success text-white border-0 rounded-top-4">
+                        <h5 class="modal-title fw-bold"><i class="bi bi-heart-fill me-2"></i>Registrar Nueva Mascota
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body p-4">
+                        <!-- Fila 1 -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" th:field="*{nombre}" class="form-control bg-light"
+                                        id="nombreMascota" placeholder="Nombre" required />
+                                    <label for="nombreMascota">Nombre de la Mascota</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="date" th:field="*{fechaNacimiento}" class="form-control bg-light"
+                                        id="fechaNac" placeholder="Fecha" />
+                                    <label for="fechaNac">Fecha de Nacimiento (Aprox)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fila 2 -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" th:field="*{especie}" class="form-control bg-light" id="especie"
+                                        placeholder="Especie" required />
+                                    <label for="especie">Especie (Perro, Gato...)</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" th:field="*{raza}" class="form-control bg-light" id="raza"
+                                        placeholder="Raza" required />
+                                    <label for="raza">Raza</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fila 3 -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select th:field="*{sexo}" class="form-select bg-light" id="sexo">
+                                        <option value="">-- Seleccione --</option>
+                                        <option value="Macho">Macho</option>
+                                        <option value="Hembra">Hembra</option>
+                                    </select>
+                                    <label for="sexo">Sexo</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" th:field="*{color}" class="form-control bg-light" id="color"
+                                        placeholder="Color" />
+                                    <label for="color">Color / Señas Particulares</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkbox -->
+                        <div class="form-check form-switch mt-2 ps-5">
+                            <input class="form-check-input" type="checkbox" role="switch" id="esterilizado"
+                                th:field="*{esterilizado}">
+                            <label class="form-check-label fw-medium" for="esterilizado">¿Está esterilizado?</label>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-save me-2"></i>Guardar Mascota
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <html xmlns:th="http://www.thymeleaf.org"></html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>ZooloCotas</title>
+    <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIdjbZiVO26nWTM8e0ExsJCoXexWWlKg5njQ&s">
+</head>
+
+<body>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <!-- HEADER -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: rgb(58, 149, 177);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="demo/src/main/resources/static/img/Logo/logo.png" width="90" height="70" class="d-inline-block align-top" alt="">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item fs-4">
+                        <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown fs-4">
+                        <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Servicios
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Peluquería Canina</a></li>
+                            <li><a class="dropdown-item" href="#">Vacuna</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Laboratorio</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item fs-4">
+                        <a class="nav-link active" href="#">Contacto</a>
+                    </li>
+                    <li class="nav-item fs-4">
+                        <a class="nav-link active" href="#" data-bs-toggle="modal"
+                            data-bs-target=".bd-example-modal-lg">Locales</a>
+                    </li>
+                </ul>
+            </div>
+
+            <button type="button" class="btn btn-success me-2">Registrarse</button>
+            <p></p>
+            <button type="button" class="btn btn-success me-2">Iniciar Sesión</button>
+        </div>
+    </nav>
+
+    <!-- CARRUSEL -->
+    <div id="carouselExampleIndicators" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="img/Carrusel/Carrusel-01.webp" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="img/Carrusel/Carrusel-02.webp" class="d-block w-100" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <br>
+
+    <!-- CARRUSEL DE TARJETAS (Snack)-->
+    <br>
+    <p class="h2 fw-bolder ps-5">SNACKS</p>
+    <br>
+    <div id="cardCarousel" class="carousel carousel-dark slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <div class="container">
+                    <div class="row g-3">
+                        <!-- Tarjeta 1 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/1.webp" class="card-img-top" alt="Imagen 1">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Ricocrack Original Adulto - Cordero x 200gr</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 9.90 PEN
+                                    </p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 2 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/2.webp" class="card-img-top" alt="Imagen 2">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Doguitos Churrasco x 65 gr</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 10.90 PEN
+                                    </p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 3 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/3.webp" class="card-img-top" alt="Imagen 3">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Churu Tuna With Salmon Recipe</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 11.90 PEN
+                                    </p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row g-3">
+                        <!-- Tarjeta 4 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/4.webp" class="card-img-top" alt="Imagen 4">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Felix Original Paté de Salmón</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 6.90 PEN
+                                    </p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 5 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/5.jpg" class="card-img-top" alt="Imagen 5">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Wanpy Jerky Lamb 100g</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 20.00 PEN
+                                    </p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 6 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/6.webp" class="card-img-top" alt="Imagen 6">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Matisse Adulto Salmón y Arroz</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 63.90 PEN
+                                    </p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#cardCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#cardCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+
+    <!-- VIDEO PROMOCIONAL -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="ratio ratio-16x9">
+                <iframe src="https://www.youtube.com/embed/zAW9Hmzdwbw" title="YouTube video" allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRUSEL DE TARJETAS (CUIDADO Y HIGIENE)-->
+    <br>
+    <p class="h2 fw-bolder ps-5">CUIDADO E HIGIENE</p>
+    <br>
+    <div id="cardCarousel2" class="carousel carousel-dark slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <div class="container">
+                    <div class="row g-3">
+                        <!-- Tarjeta 1 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/7.webp" class="card-img-top" alt="Imagen 1">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Good Boy Shampoo en Espuma (Baño en seco)</h5>
+                                    <p class="card-text flex-grow-1">S/. 32.90 PEN</p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 2 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/8.webp" class="card-img-top" alt="Imagen 2">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Rimadyl 100 Mg X 1 Tableta Masticable</h5>
+                                    <p class="card-text flex-grow-1">S/. 7.90 PEN</p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 3 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/9.webp" class="card-img-top" alt="Imagen 3">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Advantage - Pipeta Antipulgas Gatos 4-8 Kg</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 48.90 PEN</p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row g-3">
+                        <!-- Tarjeta 4 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/10.webp" class="card-img-top" alt="Imagen 4">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Zoetis Revolution 6% x 0.75ml (2.6 - 7.5kg) Pipeta X
+                                        Unidad</h5>
+                                    <p class="card-text flex-grow-1">
+                                        S/. 58.90 PEN
+                                    </p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 5 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/11.webp" class="card-img-top" alt="Imagen 5">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Beaphar Dental Gel 100 gr</h5>
+                                    <p class="card-text flex-grow-1">S/. 42.90 PEN</p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 6 -->
+                        <div class="col-md-4 d-flex">
+                            <div class="card h-100 w-100">
+                                <img src="img/cards/12.webp" class="card-img-top" alt="Imagen 6">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Claws & Paws Toallitas Húmedas x 120 Unid. (Aloe Vera
+                                        Y Caléndula)</h5>
+                                    <p class="card-text flex-grow-1">S/. 15.90 PEN</p>
+                                    <a href="#" class="btn btn-primary fw-bold mt-auto">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#cardCarousel2" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#cardCarousel2" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+
+    <!-- BANNER -->
+    <br>
+    <div class="card text-white">
+        <img class="card-img" src="img/banner/banner.jpg" alt="Card image">
+        <div class="card-img-overlay">
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-white py-4 fs-5" style="background-color: rgb(58, 149, 177);">
+        <div class="container">
+            <div class="row text-center text-md-start">
+
+                <!-- Columna 1 (REDES SOCIALES)-->
+                <div class="col-md-4 mb-3">
+                    <img src="img/Logo/Logo.png" width="100" height="90" class="d-inline-block align-top" alt="">
+                    <h5>Siguenos en:</h5>
+                    <!-- whattsapp -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2rem" height="2rem" fill="currentColor"
+                        class="bi bi-whatsapp" viewBox="0 0 16 16">
+                        <path
+                            d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+                    </svg>
+                    <!-- facebook -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2rem" height="2rem" fill="currentColor"
+                        class="bi bi-facebook" viewBox="0 0 16 16">
+                        <path
+                            d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                    </svg>
+                    <!-- instagram -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2rem" height="2rem" fill="currentColor"
+                        class="bi bi-instagram" viewBox="0 0 16 16">
+                        <path
+                            d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+                    </svg>
+                    <!-- tiktok -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2rem" height="2rem" fill="currentColor"
+                        class="bi bi-tiktok" viewBox="0 0 16 16">
+                        <path
+                            d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z" />
+                    </svg>
+                </div>
+
+                <!-- Columna 2 (ENLACES)-->
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-btn-primary">Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Inicio</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Servicios</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Contacto</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Locales</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3 (AYUDA)-->
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-btn-primary">Ayuda</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Términos y condiciones</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Políticas de datos personales</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Política de cookies</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL LOCALES -->
+    <div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <br>
+                <h1 class="text-center text-primary fw-bolder">Encuentranos en:</h1>
+                <div class="container my-5">
+                    <div class="row">
+                        <!-- Tarjeta 1 -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bolder"> San Isidro</h5>
+                                    <p class="card-text fw-normal">Av. Augusto Aranibar 1991 - Urb. Orrantia del mar</p>
+                                    <a href="https://www.google.com/maps/place/McDonald's/@-12.0480904,-77.0327953,21z/data=!4m15!1m8!3m7!1s0x9105c8b63d053417:0xd7eb0a7d9ab61677!2sJir%C3%B3n+de+la+Uni%C3%B3n+599,+Lima+15001!3b1!8m2!3d-12.0480227!4d-77.0326307!16s%2Fg%2F11hyc85x7t!3m5!1s0x9105c8b63cdc07db:0x4a761dd842799a3a!8m2!3d-12.047983!4d-77.0326418!16s%2Fg%2F1wrtdxwj?entry=ttu&g_ep=EgoyMDI1MDkxNy4wIKXMDSoASAFQAw%3D%3D"
+                                        class="btn btn-primary fw-bold">Ver local</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 2 -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bolder">Surquillo</h5>
+                                    <p class="card-text fw-normal">Calle Salvador Allende 480</p>
+                                    <a href="https://www.google.com/maps/place/McDonald's/@-12.0862276,-77.0346462,20.5z/data=!4m14!1m7!3m6!1s0x9105c85fed579ba9:0xa93cfbe1f92f366d!2sCentro+Comercial+Risso!8m2!3d-12.0864172!4d-77.0347137!16zL20vMDl0cTJ0!3m5!1s0x9105c85f8d73a7d7:0x2b4216b5892b65bc!8m2!3d-12.0863146!4d-77.0347676!16s%2Fg%2F1tfmd966?entry=ttu&g_ep=EgoyMDI1MDkxNy4wIKXMDSoASAFQAw%3D%3D"
+                                        class="btn btn-primary fw-bold">Ver local</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 3 -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bolder">C.C. PLAZA LIMA NORTE</h5>
+                                    <p class="card-text fw-normal">Av. Alfredo Mendiola 1400, distrito de Independencia,
+                                        local
+                                        PC-18.,Lima</p>
+                                    <a href="https://www.google.com/maps/place/McDonald's/@-12.0065168,-77.0627402,17z/data=!3m1!4b1!4m6!3m5!1s0x9105cffdf9f782cf:0x9ea7ecbd98fc6e49!8m2!3d-12.0065168!4d-77.0601653!16s%2Fg%2F11b6q4kvfz?entry=ttu&g_ep=EgoyMDI1MDkxNy4wIKXMDSoASAFQAw%3D%3D"
+                                        class="btn btn-primary fw-bold">Ver local</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 4 -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bolder">CDP - PLN_Dessert</h5>
+                                    <p class="card-text fw-normal">Av. Alfredo Mendiola 1400, San Martín de Porres
+                                        15311, Lima</p>
+                                    <a href="https://www.google.com/maps/place/McDonald's/@-12.0071819,-77.0623976,17z/data=!4m14!1m7!3m6!1s0x9105cefcdd859cf1:0x4a72d30ea5526667!2s1400,+Av.+Alfredo+Mendiola+15311,+Los+Olivos+15302!3b1!8m2!3d-12.0071819!4d-77.0598227!3m5!1s0x9105cffdf9f782cf:0x9ea7ecbd98fc6e49!8m2!3d-12.0065168!4d-77.0601653!16s%2Fg%2F11b6q4kvfz?entry=ttu&g_ep=EgoyMDI1MDkxNy4wIKXMDSoASAFQAw%3D%3D"
+                                        class="btn btn-primary fw-bold">Ver local</a>
+                                </div>
+                            </div>
+                        </div>
+</body>
+
+</html>
